@@ -28,7 +28,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lang')){$('.languag
 function header(){ $('header').classList.toggle('scrolled',scrollY>45) }
 addEventListener('scroll',header,{passive:true});header();
 const slides=[
- ['IMMENSIVA FESTIVAL 2026',t('Collective<br>Cartographies','Cartografies<br>col·lectives','Cartografías<br>colectivas'),
+ ['IMMENSIVA Festival 2026',t('Collective<br>Cartographies','Cartografies<br>col·lectives','Cartografías<br>colectivas'),
  t('International festival of immersive art and technology','Festival internacional d’art immersiu i tecnologia','Festival internacional de arte inmersivo y tecnología'),
  t('Explore 2026','Explora el 2026','Explora 2026'),'programme',''],
  [t('Artists in residence','Artistes en residència','Artistas en residencia')+' 2026',t('Immersive<br>works','Obres<br>immersives','Obras<br>inmersivas'),t('From Valencian folklore to the future ruins of Barcelona','Del folklore valencià a les futures ruïnes de Barcelona','Del folclore valenciano a las futuras ruinas de Barcelona'),t('Discover projects','Descobreix els projectes','Descubre los proyectos'),'projects','violet']
@@ -43,7 +43,7 @@ function switchScene(i){
  const [tag,name,sub,cta,link,img]=slides[slide];
  $('#home').dataset.slide=slide;
  if(img)$('.backdrop').src='media/'+img+'.webp';
- $('.copy').innerHTML=`<div class="eyebrow"><i></i>${tag}${slide===0?' &nbsp; / &nbsp; Barcelona':''}</div><h1>${name}</h1><p>${sub}</p>
+ $('.copy').innerHTML=`<div class="eyebrow"><i></i><span>${tag}${slide===0?' &nbsp; / &nbsp; Barcelona':''}</span></div><h1>${name}</h1><p>${sub}</p>
  <div class="actions"><a class="button" href="#${link}">${cta} ${ico('down')}</a></div>`;
  $('.current').textContent=num(slide+1);$('.track i').style.transform='translateX('+(slide*100)+'%)';
 }
@@ -91,12 +91,13 @@ const practice=t(
  'Nuestros residentes han creado obras para una cúpula de 360°, han hecho crecer raíces virtuales y han convertido el folclore local en mundos que podemos recorrer juntos. En los talleres y las mentorías, los artistas exploran los límites de la realidad extendida (XR), el sonido espacial y la inteligencia artificial. Cuando llega el Festival IMMENSIVA, abrimos las puertas y el público entra en la obra.'
 );
 const installationAlt=t(
- 'Participants wearing headsets reach towards a violet installation at IMMENSIVA.',
- 'Participants amb ulleres de realitat virtual estenen les mans davant d’una instal·lació de llum violeta a IMMENSIVA.',
- 'Participantes con visores de realidad virtual extienden las manos ante una instalación de luz violeta en IMMENSIVA.'
+ 'Two visitors in XR headsets at ESPRONCEDA. One raises both hands as another visitor adjusts their headset.',
+ 'Dues persones amb visors de realitat estesa a ESPRONCEDA. Una alça les mans mentre l’altra s’ajusta el visor.',
+ 'Dos visitantes con visores de realidad extendida en ESPRONCEDA. Una persona levanta las manos mientras la otra se ajusta el visor.'
 );
 const teamLabel=t('2026 team','Equip 2026','Equipo 2026');
-$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${mission}</p><p>${practice}</p><div class="chips">${chip(teamLabel,'team')}${chip('Espronceda','read/esp-immensiva')}</div></div><img loading="lazy" src="media/installation.webp" alt="${installationAlt}">`;
+const photoCredit=t('Photo from the ESPRONCEDA archive','Fotografia de l’arxiu d’ESPRONCEDA','Fotografía del archivo de ESPRONCEDA');
+$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${mission}</p><p>${practice}</p><div class="chips">${chip(teamLabel,'team')}${chip('Espronceda','read/esp-immensiva')}</div></div><figure><img loading="lazy" decoding="async" width="1800" height="1200" src="media/gallery-2026.webp" srcset="media/gallery-2026-sm.webp 900w, media/gallery-2026.webp 1800w" sizes="(max-width: 900px) 92vw, 42vw" alt="${installationAlt}"><figcaption>${photoCredit} · 04.11.2026</figcaption></figure>`;
 $('#contact').innerHTML=`<div>${tag(contact)}<a class="email" href="mailto:info@espronceda.net">info@espronceda.net ${arr}</a></div>
 <div><a href="https://www.espronceda.net/" target="_blank" rel="noopener">ESPRONCEDA ${arr}</a><p>Carrer d’Espronceda 326, Nau 5<br>08027 Barcelona</p>${read('origin',t('Contact details','Dades de contacte','Datos de contacto'))}</div>
 <div><a href="https://www.instagram.com/esproncedabcn/">Instagram ${arr}</a><a href="https://www.facebook.com/esproncedabcn">Facebook ${arr}</a><a href="#home">${t('Back to top','Inici','Inicio')} ${ico('up')}</a></div><div class="legal">© IMMENSIVA &nbsp; 2026 ${['privacy-policy','cookies-policy','terms-and-conditions'].map((k,i)=>read(k,[t('Privacy','Privacitat','Privacidad'),t('Cookies','Galetes','Cookies'),t('Terms','Condicions','Condiciones')][i])).join('')}</div>`;
@@ -304,3 +305,33 @@ document.addEventListener('DOMContentLoaded',()=>{
  index=Object.entries(records).map(([id,r])=>({id,text:clean([r.title,r.year,srcLabel(id),titles[r.year]||'',r.html.replace(/<[^>]+>/g,' ')].join(' '))})).sort((a,b)=>records[b.id].year.localeCompare(records[a.id].year));
  renderResults();route();addEventListener('hashchange',route);
 });
+
+// Localize the sentence around the proper name, including in newly opened archive articles.
+function protectNames(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ for(let node=root;node;node=walker.nextNode()){
+  if(node.nodeType===Node.TEXT_NODE && /\bimmensiva\b/i.test(node.data)
+    && !node.parentElement?.closest('script,style,textarea,svg,[translate=no]')) nodes.push(node);
+ }
+ for(const node of nodes){
+  const parts=node.data.split(/(\bIMMENSIVA(?: Festival)?\b)/i);
+  const fragment=document.createDocumentFragment();
+  for(const [i,part] of parts.entries()){
+   if(!part)continue;
+   if(i%2===0){fragment.append(part);continue;}
+   const name=document.createElement('bdi');
+   name.className='notranslate';
+   name.translate=false;
+   name.textContent=part;
+   fragment.append(name);
+  }
+  node.replaceWith(fragment);
+ }
+}
+protectNames(document.body);
+new MutationObserver(changes=>{
+ for(const change of changes)for(const node of change.addedNodes){
+  if(node.isConnected && (node.nodeType===1 || node.nodeType===3))protectNames(node);
+ }
+}).observe(document.body,{subtree:true,childList:true});
