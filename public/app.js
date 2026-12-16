@@ -53,13 +53,13 @@ function switchScene(i){
 switchScene(0);
 $('.slider .prev').onclick=()=>switchScene(slide-1);$('.slider .next').onclick=()=>switchScene(slide+1);
 const works=[
- ['Modern Fossils','Niall Hill, Francisco Macià & Sergio Sánchez','fossils',5],
- ['Imaginary Lines','Juan Pablo Urgilés & Ángel Jumbo','lines',1],
+ ['Modern Fossils','Niall Hill, Francisco Macià & Sergio Sánchez','fossils',5,true],
+ ['Imaginary Lines','Juan Pablo Urgilés & Ángel Jumbo · Imán Transmedia','lines',1,true],
  ['Feu Bleu','Raphaëlle Brissette & Victoria Emanuelle','bleu',2],
  ['Ancient Future Underwater','Yuma Ito & Aimi Sekiguchi','under',4],
  ['Relats de la Terra','Alayna Hughes & Lien Tran (LIÊNA)','terra',0],
- ['Lord Lyrical','Kendrick Jeru Davis (Jeru the Damaja)','lyrical',3],
- ['O','Ferran Gordillo','gordillo',6]
+ ['Lord Lyrical','Kendrick Jeru Davis (Jeru the Damaja)','lyrical',3,true],
+ ['O','Ferran Gordillo','gordillo',6,true]
 ];
 const photos=['fest6','blue','red','gestures','violet','fest15','fest25','op5','op3','op1','op7','op2','op9','op8','fest4','fest12','fest20','fest9','st2','fest23'];
 const exhibition=t('Exhibition','Exposició','Exposición'),residency=t('Residency','Residència','Residencia');
@@ -76,7 +76,7 @@ $('#programme').innerHTML=`<div class="intro">${tag(t('7th edition','7a edició'
 <div class="programmeGrid"><a href="#gallery/1" class="feature"><img loading="lazy" src="media/red.webp" alt="IMMENSIVA Festival 2026"><video data-film="stage" muted playsinline loop preload="none" poster="media/red.webp" aria-hidden="true"></video><span>${ico('gallery')} ${gallery}</span></a>
 <div class="events"><h2>${programme} 2026</h2>${events.map(([date,key,name,place])=>`<a href="#read/${key}"><span class="mono">${date}</span><span>${name}<small>${place}</small></span>${arr}</a>`).join('')}</div></div>
 <div class="chips">${chip(t('All 2026','Tot el 2026','Todo 2026'),'archive/2026')}${chip(t('Education','Formació','Formación'),'read/educational-program-immensiva-2026')}${chip(t('Project proposal','Proposta de projecte','Propuesta de proyecto'),'read/immensiva-2026-project-proposal')}${chip(t('Past open call','Convocatòria tancada','Convocatoria cerrada'),'read/immensiva-residency-open-call-2026')}</div>`;
-$('#projects').innerHTML=`<div class="sectionHead"><h2>${projects} <em>2026</em></h2>${chip(artists,'artists')}</div><div class="works">${works.map(([name,who,img],i)=>`<a href="#work/${i+1}"><div><img src="media/${img}.webp" loading="lazy" alt="">${i===5?'<video data-film="space" muted playsinline loop preload="none" poster="media/violet.webp"></video>':''}</div><h3>${name} ${arr}</h3><p>${who}</p></a>`).join('')}</div>${chip(t('Earlier projects','Projectes anteriors','Proyectos anteriores'),'read/artprojects')}`;
+$('#projects').innerHTML=`<div class="sectionHead"><h2>${projects} <em>2026</em></h2>${chip(artists,'artists')}</div><div class="works">${works.map(([name,who,img,,motion],i)=>`<a href="#work/${i+1}"><div><img src="media/${img}.webp" loading="lazy" alt="">${motion?`<video data-film="${img}" muted playsinline loop preload="none" aria-hidden="true"></video>`:''}</div><h3>${name} ${arr}</h3><p>${who}</p></a>`).join('')}</div>${chip(t('Earlier projects','Projectes anteriors','Proyectos anteriores'),'read/artprojects')}`;
 const topics=[['artists',artists],['read/artprojects',projects],['read/activites',t('Activities','Activitats','Actividades')],['read/projects-innovation',t('Innovation','Innovació','Innovación')],['read/eu-projects',t('EU projects','Projectes europeus','Proyectos europeos')],['read/nubia','NUBIA'],['read/b2b-projects-commissioned-work',t('Commissions','Encàrrecs','Encargos')]];
 const all=t('All','Tot','Todo');
 $('#archive').innerHTML=`<div class="sectionHead"><h2>${archive}</h2><label>${ico('search')}<input type="search" aria-label="${archive}" placeholder="${t('Search names, works, events','Cerca noms, obres, actes','Buscar nombres, obras, eventos')}"></label></div>
@@ -103,8 +103,8 @@ const staff=[
  [t('Direction, Espronceda','Direcció, Espronceda','Dirección, Espronceda'),'Henrik Sprengel'],
  [t('Film & photographs','Vídeo i fotografies','Vídeo y fotografías'),'Arxiu ESPRONCEDA']
 ];
-$('#about').insertAdjacentHTML('beforeend',`<details class="credits" open><summary>${t('2026 credits','Crèdits 2026','Créditos 2026')}</summary><dl>${staff.map(([role,name])=>`<div><dt>${role}</dt><dd>${name}</dd></div>`).join('')}</dl></details>`);
-$('#about').insertAdjacentHTML('afterend',`<section class="block" id="partners">
+$('#credits').insertAdjacentHTML('beforeend',`<details class="credits" open><summary>${t('2026 credits','Crèdits 2026','Créditos 2026')}</summary><dl>${staff.map(([role,name])=>`<div><dt>${role}</dt><dd>${name}</dd></div>`).join('')}</dl></details>`);
+$('#credits').insertAdjacentHTML('afterend',`<section class="block" id="partners">
 <div class="by"><a href="https://www.espronceda.net/"><img src="media/espronceda.png" alt="Espronceda Institute of Art & Culture"></a>${tag('IMMENSIVA 2026 &nbsp; / &nbsp; '+t('Sponsors & partners','Patrocinadors i col·laboradors','Patrocinadores y colaboradores'))}</div>
 <a class="sponsors" href="#read/${expo}">${row('7 965 112 55','STYLY')}${row('122 965 118 55','spark')}${row('244 965 100 55','PICO')}${row('349 965 48 55','XR4Europe')}${row('405 965 146 55','Barcelona')}${row('556 965 253 55','Generalitat de Catalunya · Departament de Cultura')}</a>
 <div class="additional"><a href="#read/${nea}">18.12.26 ${mark('b6e8e21d40','176 365 445 70',768,960,'Neàpolis')}</a></div>
@@ -171,8 +171,8 @@ function article(k){
 }
 function work(i){
  const [name,who,img,order]=works[i];
- const caption=i!==2?t('Project still','Fotograma del projecte','Fotograma del proyecto'):t('Artist interview','Entrevista','Entrevista');
- openModal(name,`<p class="byline">${who}</p><figure><img alt="" src="media/${img}.webp"><figcaption>${caption} · IMMENSIVA 2026</figcaption></figure><article>${descriptions[order]}</article><div class="chips">${chip('IMMENSIVA Expo','read/'+expo)}${chip(next+' · '+works[(i+1)%7][0],'work/'+((i+1)%7+1))}</div>`,'reader',projects+' / 2026');
+ const caption=i!==2?t('Project still','Fotograma del projecte','Fotograma del proyecto'):t('Official poster','Cartell oficial','Cartel oficial');
+ openModal(name,`<p class="byline">${who}</p><figure><img alt="" src="media/${img}.webp"><figcaption>${caption} · IMMENSIVA 2026${[0,2].includes(i)?'<br><span lang="en">Produced within the framework of IMMENSIVA Residency 2026 – Collective Cartographies, with the support of Espronceda – Institute of Art and Culture, and developed using STYLY technologies.</span>':''}</figcaption></figure><article>${descriptions[order]}</article><div class="chips">${chip('IMMENSIVA Expo','read/'+expo)}${chip(next+' · '+works[(i+1)%7][0],'work/'+((i+1)%7+1))}</div>`,'reader',projects+' / 2026');
 }
 function lightbox(i){
  openModal(gallery,`<img src="media/${photos[i]}.webp" alt="IMMENSIVA 2026, Barcelona · ${i+1}"><div class="galleryNav">${circ('left',prev,'prev')}<span>${num(i+1)} &nbsp; / &nbsp; ${photos.length}</span>${circ('right',next,'next')}</div>`,'lightbox','IMMENSIVA 2026 · Barcelona');

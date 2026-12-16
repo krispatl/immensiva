@@ -11,6 +11,10 @@ Barcelona, 16 December 2026. A static English, Catalan and Spanish edition of th
 
 ## Media
 
-Opening photographs and film excerpts come from the ESPRONCEDA archive. The master was Immensiva 2026 - ESPRONCEDA_1226mp4.mp4. The moving sequences use headset footage around 02:43, 02:51, 03:55, 04:27, 08:56 and 09:01. Project images are frames from the festival documentation. Web Audio is an original optional sound layer. The historic archive retains published artist images, posters and programme materials. All rights remain with their respective authors and organisations.
+Opening photographs and film excerpts come from the ESPRONCEDA archive. The master was Immensiva 2026 - ESPRONCEDA_1226mp4.mp4. The moving sequences use headset footage around 02:43, 02:51, 03:55, 04:20, 04:27, 08:56 and 09:01. Web Audio is an original optional sound layer. The historic archive retains published artist images, posters and programme materials. All rights remain with their respective authors and organisations.
+
+The shared gallery shot comes from 04:19.76–04:23.08 in the master. It plays at 00:03.44–00:06.76 of festival.mp4. If the edit changes, update the framing interval in art.js so the portrait crop stays aligned with the shot.
+
+The moving project cards use muted excerpts and matching stills. O, Modern Fossils and Imaginary Lines come from the master at 03:10.04, 06:29.08 and 07:24.92 respectively. Lord Lyrical uses the original headset capture ScreenRecording_2026.11.02-17.03.57.mp4 at 01:41.90. Feu Bleu uses the artists’ FeuBleu_poster.png with a close crop on the card and the full composition in the project view.
 
 The 2026 partner row uses the official Expo poster marks and the December showcase uses the Neàpolis poster. Earlier sponsors remain on the edition materials. Keep edition-specific support distinct from the partner network. DM Sans is licensed under the SIL Open Font License, included with the font.

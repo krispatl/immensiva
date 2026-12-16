@@ -1,6 +1,17 @@
 'use strict';
 (()=>{
  const hero=$('#home'),motion=$('#motion'),sound=$('#sound'),expand=$('#expand');
+ // Frames 86–168 of the 25 fps reel show the shared gallery. Keep both players in the portrait crop.
+ const film=$('#film');
+ function frameGallery(time){
+  hero.classList.toggle('galleryShot',time>=3.44 && time<6.76);
+ }
+ if(film.requestVideoFrameCallback){
+  const frame=(_,data)=>{frameGallery(data.mediaTime);film.requestVideoFrameCallback(frame)};
+  film.requestVideoFrameCallback(frame);
+ }else{
+  film.addEventListener('timeupdate',()=>frameGallery(film.currentTime));
+ }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const clips=$$('video[data-film]');
  let stop=reduced.matches||Boolean(navigator.connection?.saveData),inView=new Set();
@@ -10,7 +21,7 @@
   motion.title=text;motion.setAttribute('aria-label',text);
   for(const v of clips){
    const show=inView.has(v)&&!document.hidden&&!dialog.open&&(v.id!=='film'||slide===0);
-   if(stop||!show){v.pause();continue}
+   if(stop||!show){v.pause();v.classList.remove('playing');continue}
    if(!v.getAttribute('src'))v.src='media/'+v.dataset.film+'.mp4';
    v.muted=true;
    v.play().catch(e=>{if(e.name==='NotAllowedError'){stop=true;update()}});
@@ -20,7 +31,11 @@
    for(const e of entries)e.isIntersecting?inView.add(e.target):inView.delete(e.target);
    update();
  },{threshold:.02});
- clips.forEach(c=>io.observe(c));
+ clips.forEach(c=>{
+   c.addEventListener('playing',()=>{if(!c.paused)c.classList.add('playing')});
+   c.addEventListener('error',()=>c.classList.remove('playing'));
+   io.observe(c);
+ });
  new MutationObserver(update).observe(hero,{attributes:true,attributeFilter:['data-slide']});
  new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
  reduced.addEventListener('change',()=>{stop=reduced.matches;update()});
