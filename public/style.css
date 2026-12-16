@@ -226,6 +226,51 @@ article{font-size:16px}article h3{font-size:25px}
 .works a div{position:relative}
 .works video{visibility:hidden}
 .works video.playing{visibility:visible}
+.runtime{position:absolute;bottom:14px;right:14px;display:flex;align-items:center;gap:6px;border-radius:20px;padding:6px 11px;background:#070810cc;color:white;font-size:13px;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}
+.runtime svg{width:13px;height:13px;fill:currentColor}
+.project .body{padding:clamp(24px,3vw,42px) 6% 7%}
+.project .modalBar{background:#11121c}
+.project .body h2{margin-bottom:12px}
+.projectIntro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;margin-bottom:24px}
+.projectIntro .byline{font-size:clamp(16px,1.4vw,20px);color:#dadbe8;margin:0}
+.meet,.artistLink{font-size:15px;color:#ffab8c;gap:6px}
+.meet:hover,.artistLink:hover{color:white}
+.meet svg,.artistLink svg{width:16px;height:16px}
+.player{background:#05060a;position:relative;aspect-ratio:16/9}
+.player video,.player .watch,.player .watch img{width:100%;height:100%;display:block}
+.player video{object-fit:contain}
+.player .watch{position:absolute;inset:0}
+.player .watch img{object-fit:cover;max-height:none;object-position:center 53%}
+.watch span{display:inline-flex;align-items:center;gap:10px;position:absolute;bottom:6%;left:4%;padding:13px 20px;font-size:16px;font-weight:600;background:white;color:#11121c;border-radius:32px;box-shadow:0 3px 20px #0004;transition:background .2s}
+.watch svg{fill:currentColor;width:16px;height:16px}
+.watch small{font-weight:500;opacity:.72;font-variant-numeric:tabular-nums;padding-left:10px;border-left:1px solid #16142355}
+.watch:hover span,.watch:focus-visible span{background:var(--peach)}
+.project figcaption{margin-bottom:26px}
+.residents{margin-top:42px}
+.residents h3{font:400 clamp(32px,3.2vw,52px)/1.1 Georgia,serif;letter-spacing:-.045em;scroll-margin-top:100px;margin-bottom:22px}
+.resident{display:grid;grid-template-columns:clamp(108px,12vw,152px) auto;gap:28px;align-items:start;padding:28px 0;border-top:1px solid var(--fine)}
+.resident img{height:auto;aspect-ratio:1;object-position:50% 30%}
+.resident h4{margin:0 0 10px;font-size:24px;font-weight:500;letter-spacing:-.04em;line-height:1.15}
+.resident p{font-size:17px;color:#d4d5e0;line-height:1.55}
+.artistLink{display:inline-flex;align-items:center;margin-top:12px}
+.print{margin-top:30px}
+.print img{max-height:80dvh;object-fit:contain}
+.production{color:var(--muted);font-size:14px;margin-top:16px}
+@media(max-width:640px){
+ .project .body{padding:26px var(--edge) 48px}
+ .projectIntro{margin-bottom:16px}
+ .projectIntro .byline{line-height:1.4}
+ .meet{padding:6px 0}
+ .player{margin-inline:calc(-1 * var(--edge))}
+ .watch span{padding:10px 14px;gap:8px;font-size:14px}
+ .project figcaption{font-size:12px}
+ .resident{display:flow-root;padding:22px 0}
+ .resident img{width:28%;float:left;margin:0 16px 10px 0}
+ .resident h4{font-size:21px}
+ .resident p{font-size:16px}
+ .residents h3{scroll-margin-top:84px}
+ .player:has(video[src$="lyrical.mp4"]){aspect-ratio:1}
+}
 .screening .body video{height:calc(100dvh - 92px);width:100%;object-fit:contain}
 #programme,#archive,#about,#credits{background:#f7f5ef;color:#171625;--fine:#16132133;--muted:#534f5e;--peach:#313fa7;color-scheme:light}
 #programme h2,#archive h2,#about h2,.yearIntro h3,.edition span{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.05em;font-weight:400}

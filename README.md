@@ -19,4 +19,20 @@ All seven project cards use silent excerpts with stills for reduced motion. O, M
 
 Ancient Future Underwater and Relats de la Terra use the master's in-work recordings at 08:22.24 and 05:27.28. The About image is a frame from the same film at 04:27.56.
 
+## Project films and artists
+
+The project pages at `#work/1` through `#work/7` load a film with sound only on request. The files in `public/films/` share their names with the silent previews in `public/media/`. The player shows the running time in whole seconds. Update the display times, translated artist profiles and supplied social handles in `public/residents.js` when revising a project.
+
+| Work | Archive film | In and out |
+|---|---|---|
+| Modern Fossils | ESPRONCEDA festival master | 06:07.24–07:00.44 |
+| Imaginary Lines | ESPRONCEDA festival master | 07:01.40–08:07.60 |
+| Feu Bleu | ESPRONCEDA festival master | 03:24.72–03:52.84 |
+| Ancient Future Underwater | ESPRONCEDA festival master | 08:07.72–08:54.56 |
+| Relats de la Terra | ESPRONCEDA festival master | 05:08.28–06:07.08 |
+| Lord Lyrical | ScreenRecording_2026.11.02-17.03.57.mp4 | 00:05.96–02:39.54 |
+| O | ESPRONCEDA festival master | 02:42.04–03:24.72 |
+
+Festival excerpts retain the master’s original sound and embedded subtitles. The square Lord Lyrical capture omits the headset menus. Profiles and portraits draw on the artists’ supplied biographies and the IMMENSIVA 2026 cohort dossier. Aimi Sekiguchi and Jeru the Damaja appear in frames from the festival master. Background on Jeru’s recording career also comes from his [press kit](https://thefunkypandas.com/press-kit.html) and the [Amsterdam Dance Event biography](https://www.amsterdam-dance-event.nl/en/artists-speakers/jeru-the-damaja/24647/).
+
 The 2026 partner row uses the official Expo poster marks and the December showcase uses the Neàpolis poster. Earlier sponsors remain on the edition materials. Keep edition-specific support distinct from the partner network. DM Sans is licensed under the SIL Open Font License, included with the font.
