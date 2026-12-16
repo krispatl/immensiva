@@ -81,14 +81,14 @@ $('#archive').innerHTML=`<div class="sectionHead"><h2>${archive}</h2><label>${ic
 <div class="years">${['','2026','2025','2024','2023','2022','2021','2020'].map(y=>`<button data-year="${y}">${y||all}</button>`).join('')}</div>
 <div id="results"></div><button id="more" class="chip"></button><div class="chips">${topics.map(([dest,label])=>chip(label,dest)).join('')}</div>`;
 const mission=t(
- 'IMMENSIVA is ESPRONCEDA’s international platform for immersive art, emerging technologies and digital culture.',
- 'IMMENSIVA és la plataforma internacional d’ESPRONCEDA dedicada a l’art immersiu, les tecnologies emergents i la cultura digital.',
- 'IMMENSIVA es la plataforma internacional de ESPRONCEDA dedicada al arte inmersivo, las tecnologías emergentes y la cultura digital.'
+ 'IMMENSIVA is ESPRONCEDA’s international platform for immersive art, emerging technologies and digital culture. Since 2019, we’ve brought artists, researchers and creative technologists from around the world together in Barcelona to make work they couldn’t make alone.',
+ 'IMMENSIVA és la plataforma internacional d’ESPRONCEDA dedicada a l’art immersiu, les tecnologies emergents i la cultura digital. Des del 2019 reunim a Barcelona artistes, investigadors i professionals de la tecnologia d’arreu del món per crear obres que ningú no podria fer en solitari.',
+ 'IMMENSIVA es la plataforma internacional de ESPRONCEDA dedicada al arte inmersivo, las tecnologías emergentes y la cultura digital. Desde 2019 reunimos en Barcelona a artistas, investigadores y profesionales de la tecnología de todo el mundo para crear obras que nadie podría hacer en solitario.'
 );
 const practice=t(
- 'Since 2019, our residencies in Barcelona have brought artists, researchers and technologists together to experiment and create collectively. At the festival, the public becomes part of the work. In a shared XR installation, a gesture on one side of the gallery can change what someone sees on the other.',
- 'Des del 2019, les nostres residències a Barcelona reuneixen artistes, investigadors i tecnòlegs per experimentar i crear col·lectivament. Al festival, el públic forma part de l’obra. En una instal·lació de realitat estesa (XR) compartida, un gest a un extrem de la sala pot canviar el que veu algú a l’altre extrem.',
- 'Desde 2019, nuestras residencias en Barcelona reúnen a artistas, investigadores y tecnólogos para experimentar y crear colectivamente. En el festival, el público forma parte de la obra. En una instalación de realidad extendida (XR) compartida, un gesto en un extremo de la sala puede cambiar lo que ve alguien en el otro.'
+ 'Our residents have composed for a 360° dome, grown virtual roots and turned local folklore into worlds you can walk through together. In workshops and mentoring sessions, artists push the limits of extended reality (XR), spatial sound and artificial intelligence. At the IMMENSIVA Festival, we open the doors and the public steps inside the work.',
+ 'Els nostres residents han creat obres per a una cúpula de 360°, han fet créixer arrels virtuals i han convertit el folklore local en mons que podem recórrer plegats. Als tallers i les mentories, els artistes exploren els límits de la realitat estesa (XR), el so espacial i la intel·ligència artificial. Quan arriba el Festival IMMENSIVA, obrim les portes i el públic entra dins de l’obra.',
+ 'Nuestros residentes han creado obras para una cúpula de 360°, han hecho crecer raíces virtuales y han convertido el folclore local en mundos que podemos recorrer juntos. En los talleres y las mentorías, los artistas exploran los límites de la realidad extendida (XR), el sonido espacial y la inteligencia artificial. Cuando llega el Festival IMMENSIVA, abrimos las puertas y el público entra en la obra.'
 );
 const installationAlt=t(
  'Participants wearing headsets reach towards a violet installation at IMMENSIVA.',
@@ -101,38 +101,27 @@ $('#contact').innerHTML=`<div>${tag(contact)}<a class="email" href="mailto:info@
 <div><a href="https://www.espronceda.net/" target="_blank" rel="noopener">ESPRONCEDA ${arr}</a><p>Carrer d’Espronceda 326, Nau 5<br>08027 Barcelona</p>${read('origin',t('Contact details','Dades de contacte','Datos de contacto'))}</div>
 <div><a href="https://www.instagram.com/esproncedabcn/">Instagram ${arr}</a><a href="https://www.facebook.com/esproncedabcn">Facebook ${arr}</a><a href="#home">${t('Back to top','Inici','Inicio')} ${ico('up')}</a></div><div class="legal">© IMMENSIVA &nbsp; 2026 ${['privacy-policy','cookies-policy','terms-and-conditions'].map((k,i)=>read(k,[t('Privacy','Privacitat','Privacidad'),t('Cookies','Galetes','Cookies'),t('Terms','Condicions','Condiciones')][i])).join('')}</div>`;
 
-const partnerList=['8f9b67e3d9 Generalitat de Catalunya','e5d0708d56 YouTube for Nonprofits','cbc1a38627 New European Bauhaus','f4b1b274ff Ministerio de Cultura','be6245cd66 Ajuntament de Barcelona','472310ecb8 VERTIGO','6e75b61c45 S+T+ARTS','d1a8a25449 LAIA','657175188c European Year of Cultural Heritage','2c5d2b35e5 ENCATC','181b725ba0 Cannes XR','abe5f4d805 MIRA','c572501b49 Studio 3','eb95dc4f06 Helsinki XR Center','a58db031b4 University for the Creative Arts','45d16660c8 Ars Electronica','1d310c228f Garage Stories','74a4de8b7c Fabbula','933e0c5426 Foro Cultural de Austria en Madrid','e4fc150d75 Lemongrass','b3387770cc Res Artis','611e6b4d5f AIR TV','c810f06fe0 Universitat de Barcelona','8fe62d2f6e La Biennale di Venezia'];
-// Use viewports onto the approved artwork so the order and lettering stay intact.
-function mark(id,box,width,height,name){
- return `<svg class="mark" role="img" aria-label="${name}" viewBox="${box}"><title>${name}</title><image href="collection/${id}.webp" width="${width}" height="${height}"/></svg>`;
-}
-const row=(box,label)=>mark('69bb0dea48',box,819,1024,label);
 const staff=[
  [t('Direction & XR','Direcció i XR','Dirección y XR'),'Kris Pilcher'],
  [t('Programme & education','Programa i educació','Programa y educación'),'Maria Rubies'],
  [t('Finance & logistics','Finances i logística','Finanzas y logística'),'Maria Mantzakou'],
  [t('Communications','Comunicació','Comunicación'),'Malena Vinay Cano'],
  [t('Research','Recerca','Investigación'),'Daniel González-Franco'],
- [t('Programme support','Suport al programa','Apoyo al programa'),'Alex Westphal','Tatiana Fife'],
+ [t('Programme support','Suport al programa','Apoyo al programa'),'Alex Westfall','Tatiana Fife'],
  [t('Direction, Espronceda','Direcció, Espronceda','Dirección, Espronceda'),'Henrik Sprengel'],
  [t('Film & photographs','Vídeo i fotografies','Vídeo y fotografías'),'Arxiu ESPRONCEDA']
 ];
 const staffList=`<dl>${staff.map(([role,...names])=>`<div><dt>${role}</dt>${names.map(name=>`<dd>${name}</dd>`).join('')}</div>`).join('')}</dl>`;
 const partnersLabel=t('Sponsors & partners','Patrocinadors i col·laboradors','Patrocinadores y colaboradores');
 $('#credits').insertAdjacentHTML('beforeend',`<details class="credits" open><summary>${t('2026 credits','Crèdits 2026','Créditos 2026')}</summary>${staffList}</details>`);
-$('#credits').insertAdjacentHTML('afterend',`<section class="block" id="partners">
-<div class="by"><a href="https://www.espronceda.net/"><img src="media/espronceda.png" alt="Espronceda Institute of Art & Culture"></a>${tag('IMMENSIVA 2026 &nbsp; / &nbsp; '+partnersLabel)}</div>
-<a class="sponsors" href="#read/${expo}">${row('7 965 112 55','STYLY')}${row('122 965 118 55','spark')}${row('244 965 100 55','PICO')}${row('349 965 48 55','XR4Europe')}${row('405 965 146 55','Barcelona')}${row('556 965 253 55','Generalitat de Catalunya · Departament de Cultura')}</a>
-<details><summary>${t('Partner network across editions','Xarxa de col·laboradors de totes les edicions','Red de colaboradores de todas las ediciones')}</summary><div class="logos">${partnerList.map(s=>`<img loading="lazy" src="collection/${s.slice(0,10)}.webp" alt="${s.slice(11)}" title="${s.slice(11)}">`).join('')}</div></details></section>`);
-const yearPosters={2026:'f88bb364fe',2025:'5d34a5d3b2',2024:'490fa90f2e',2023:'fc0f904579',2022:'dea64d5d9d',2021:'a22bacd587',2020:'46eef4e087'};
+mountPartners();
+const posterFor=y=>y==='2020'?'collection/4e4681f8c7.webp':'editions/'+y+'.webp';
 const titles={'2026':t('Collective Cartographies','Cartografies col·lectives','Cartografías colectivas'),'2025':'XR Social Blocks','2024':'Gaia’s Immensity','2023':'Be Irreverent','2022':'A Social and Visionary Metaverse','2021':'IMMENSIVA International Residency','2020':'VR/AI Residency & Quintessence Dome Lab'};
-const covers=['46eef4e087','737a284462','bb0ebf5422','fc0f904579','e32a3dc777','37e98a2825'];
-const cover=y=>y==='2026'?'media/fest12.webp':'collection/'+covers[Number(y)-2020]+'.webp';
+const framesByYear=editionImages();
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const srcLabel=k=>k.startsWith('esp-')?'Espronceda':'IMMENSIVA';
 const hit=(dest,title,by)=>`<a class="result" href="#${dest}"><span class="mono">${by}</span><span>${esc(title)}</span>${arr}</a>`;
 const docRow=key=>hit('read/'+key,records[key].title,[records[key].year,srcLabel(key)].filter(Boolean).join(' · '));
-const yearRow=y=>`<a class="edition" href="#archive/${y}"><img alt="" loading="lazy" src="${cover(y)}"><b>${y}</b><span>${titles[y]}</span>${arr}</a>`;
 const search=$('#archive input'),results=$('#results'),more=$('#more');
 const noHits=t('No matches. Try another name or year.','Cap resultat. Prova un altre nom o any.','Sin resultados. Prueba otro nombre o año.');
 let index=[],year='',shown=10;
@@ -141,11 +130,12 @@ function renderResults(){
  $$('.years button').forEach(b=>b.setAttribute('aria-pressed',String(year===b.dataset.year)));
  const matches=index.filter(({id,text})=>(!year||records[id].year===year)&&(!q||text.includes(q)));
  const home=!year&&!q;
- let body=home?Object.keys(titles).reverse().map(yearRow).join('')+`<a class="origin" href="#read/esp-immensiva">2019 &nbsp; / &nbsp; ${t('The origins of IMMENSIVA','Els orígens d’IMMENSIVA','Los orígenes de IMMENSIVA')} ${arr}</a>`:'';
- if(year)body+=`<div class="yearIntro"><a class="yearArt" href="#poster/${year}"><img src="collection/${yearPosters[year]}.webp" alt="IMMENSIVA ${year}"><span>${ico('expand')}</span></a><div><h3>${titles[year]}</h3><p>${editions[year]}</p>${year==='2026'?chip(projects,'projects'):''}</div></div>`;
+ let body=home?Object.keys(titles).reverse().map(editionRow).join('')+`<a class="origin" href="#read/esp-immensiva">2019 &nbsp; / &nbsp; ${t('The origins of IMMENSIVA','Els orígens d’IMMENSIVA','Los orígenes de IMMENSIVA')} ${arr}</a>`:'';
+ if(year&&!q)body+=editionDetail(year);
  const direct=(!year||year==='2026')&&q?works.map(([name,who],i)=>clean(name+' '+who).includes(q)?hit('work/'+(i+1),name,'2026 · '+projects):'').join(''):'';
  if(!home)body+=direct+matches.slice(0,shown).map(({id})=>docRow(id)).join('')+(!matches.length&&!direct?`<p>${noHits}</p>`:'');
  results.innerHTML=body;
+ if(year&&!q)bindEditionGallery(year);
  more.hidden=!home&&shown>=matches.length;
  more.textContent=home?t('Browse all records','Tots els registres','Todos los registros'):t('Show more','Mostra’n més','Ver más')+'  +';
 }
@@ -176,6 +166,10 @@ function openModal(title,content,cls='',subtitle=''){
  dialog.scrollTop=0;$('.dismiss').onclick=closeModal;$('.dismiss').focus({preventScroll:true});
 }
 function closeModal(){
+ if(dialog.classList.contains('editionBox')&&$('.yearGallery')){
+   const i=Number(location.hash.split('/')[2])-1;
+   if(framesByYear[year]?.[i])bindEditionGallery(year,i);
+ }
  dialog.close();history.replaceState(null,'',location.pathname+location.search+backHash);
  activeHash=backHash;focusBefore?.focus({preventScroll:true});
 }
@@ -233,6 +227,11 @@ function lightbox(i){
  $('.galleryNav .prev').onclick=()=>photoStep(-1);$('.galleryNav .next').onclick=()=>photoStep(1);
 }
 function photoStep(d){
+ if(location.hash.startsWith('#frames/')){
+  const [,y,n]=location.hash.split('/');
+  const length=framesByYear[y].length,i=(Number(n)-1+d+length)%length;
+  history.replaceState(null,'','#frames/'+y+'/'+(i+1));editionLightbox(y,i);return;
+ }
  const n=(Number(location.hash.split('/')[1])-1+d+photos.length)%photos.length+1;
  history.replaceState(null,'','#gallery/'+n);lightbox(n-1);
 }
@@ -256,8 +255,19 @@ function route(){
  }
  if(type==='team')return openModal(teamLabel,`<div class="credits">${staffList}</div>${chip(partnersLabel,'partners')}`,'reader team',about);
  if(type==='artists')return directory();
- if(type==='poster'&&Object.hasOwn(yearPosters,id)){
-  openModal('IMMENSIVA '+id, `<img src="collection/${yearPosters[id]}.webp" alt="IMMENSIVA ${id}">`,'lightbox',titles[id]);
+ if(type==='frames'&&Object.hasOwn(framesByYear,id)){
+   const i=Number(location.hash.split('/')[2])-1;
+   if(Number.isInteger(i)&&framesByYear[id][i]){
+     if(year!==id||!$('.yearGallery')){
+       year=id;shown=50;search.value='';activeHash='#archive/'+id;
+       renderResults();
+       $('.yearGallery').scrollIntoView({block:'center',behavior:'instant'});
+     }
+     return editionLightbox(id,i);
+   }
+ }
+ if(type==='poster'&&Object.hasOwn(titles,id)){
+  openModal('IMMENSIVA '+id, `<img src="${posterFor(id)}" alt="IMMENSIVA ${id}">`,'lightbox',titles[id]);
   return;
  }
  if(type==='film'){

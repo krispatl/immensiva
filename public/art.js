@@ -13,9 +13,10 @@
   film.addEventListener('timeupdate',()=>frameGallery(film.currentTime));
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const clips=$$('video[data-film]');
+ const clips=new Set();
  let stop=reduced.matches||Boolean(navigator.connection?.saveData),inView=new Set();
  const update=()=>{
+  document.documentElement.classList.toggle('still-page',stop||reduced.matches);
   const text=stop?t('Play motion','Reprodueix','Reproducir'):t('Pause motion','Pausa','Pausa');
   motion.innerHTML=ico(stop?'play':'pause');
   motion.title=text;motion.setAttribute('aria-label',text);
@@ -35,11 +36,23 @@
    for(const e of entries)e.isIntersecting?inView.add(e.target):inView.delete(e.target);
    update();
  },{threshold:.02});
- clips.forEach(c=>{
+ function watchClip(c){
+   clips.add(c);
    c.addEventListener('playing',()=>{if(!c.paused)c.classList.add('playing')});
    c.addEventListener('error',()=>c.classList.remove('playing'));
    io.observe(c);
- });
+ }
+ $$('video[data-film]').forEach(watchClip);
+ // A search or year selection replaces the archive rows while the rest stays mounted.
+ const resultsPanel=$('#results');
+ new MutationObserver(()=>{
+   for(const c of clips)if(!c.isConnected){
+     c.pause();io.unobserve(c);inView.delete(c);clips.delete(c);
+   }
+   for(const reel of resultsPanel.querySelectorAll('video[data-film]')){
+     if(!clips.has(reel))watchClip(reel);
+   }
+ }).observe(resultsPanel,{childList:true,subtree:true});
  new MutationObserver(update).observe(hero,{attributes:true,attributeFilter:['data-slide']});
  new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
  reduced.addEventListener('change',()=>{stop=reduced.matches;update()});

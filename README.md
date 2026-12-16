@@ -4,7 +4,7 @@ Barcelona, 16 December 2026. A static Catalan, English and Spanish edition of th
 
 ## Editing
 
-- Catalan is the default in index.html. Keep ca.html identical for existing links. English and Spanish use en.html and es.html. The opening in intro.js uses the official wordmark once per tab. Direct links and reduced motion skip the opening. The menu, festival selection, project order, staff credits, archive, gallery and partner layout live in app.js. The audio and film controls are in art.js.
+- Catalan is the default in index.html. Keep ca.html identical for existing links. English and Spanish use en.html and es.html. The opening in intro.js uses the official wordmark once per tab. Direct links and reduced motion skip the opening. The menu, programme, team, project order and archive routes live in app.js. The audio and film controls are in art.js.
 - The archive files contain one object keyed by stable record ID per language. Each record holds the title, year, source link, language and sanitized editorial HTML. Keep the keys stable for shared links such as #archive/2024 and #read/esp-immensiva-days-2026. The source-to-route inventory is in sources.tsv. Named artist entries in people.js combine available language versions. The full original artist list is also readable at #read/artists.
 - The 2019 launch precedes the seven annual editions. The older 2023 calendar URL contains a 2022 programme and is grouped with that year. The 2026 exhibition uses the seven projects credited by name in Espronceda’s programme. Earlier proposals and calls are historical records. Some records are only available in their original language.
 - This is a snapshot. Links to the original records, external films, document downloads, project portfolios and partner services still require an internet connection. Contact goes to the institute via email. No analytics, form database or newsletter service is installed.
@@ -35,4 +35,12 @@ The project pages at `#work/1` through `#work/7` load a film with sound only on 
 
 Festival excerpts retain the master’s original sound and embedded subtitles. The square Lord Lyrical capture omits the headset menus. Profiles and portraits draw on the artists’ supplied biographies and the IMMENSIVA 2026 cohort dossier. Aimi Sekiguchi and Jeru the Damaja appear in frames from the festival master. Background on Jeru’s recording career also comes from his [press kit](https://thefunkypandas.com/press-kit.html) and the [Amsterdam Dance Event biography](https://www.amsterdam-dance-event.nl/en/artists-speakers/jeru-the-damaja/24647/).
 
-The 2026 partner row uses the official Expo poster marks and the December showcase remains in the archive. Earlier sponsors remain on the edition materials. Keep edition-specific support distinct from the partner network. DM Sans is licensed under the SIL Open Font License, included with the font.
+## Editions and partner credits
+
+The images, stories and captions for 2020–2026 are in editions.js. The selected year opens at #archive/2025 and a specific frame at #frames/2025/2. Keep the order stable when adding photographs. The year pages retain the original catalogue entries and open the festival posters separately.
+
+The 2025 diptych uses two recordings from the IMMENSIVA Expo 04.12 folder in ESPRONCEDA’s archive, dated 5 December 2025. The left panel uses 00:00.02–00:02.87 from 10.23.55 and the right uses 00:04.12–00:06.97 from 10.23.33. Both are silent and play at the same reduced speed. The additional Expo stills are from the selection for the festival website. The 2026 reel uses space.mp4 from the festival master. Earlier galleries use photographs, published works and edition graphics from the two source sites. The 2020 Venice VR photograph is by Jacopo Salvi, courtesy of La Biennale di Venezia.
+
+The six featured credits in partners.js follow the 2026 Expo poster. STYLY, PICO and Barcelona come from the 4K festival film at 09:39. The spark and XR4Europe marks come from the archived SPARK_XR4Europe presentation. The Generalitat de Catalunya artwork retains the Departament de Cultura credit. The past editions use the 24 published IMMENSIVA network marks and additional artwork from official festival, residency and event materials. Some marks are only available on the original posters. Keep the full set available without animation and preserve each logo’s aspect ratio. The December showcase remains in the archive.
+
+DM Sans is licensed under the SIL Open Font License, included with the font.
