@@ -1,0 +1,16 @@
+# IMMENSIVA · Collective Cartographies
+
+Barcelona, 16 December 2026. A static English, Catalan and Spanish edition of the festival site. Vercel serves only `public/`. Preview from this folder with `python -m http.server 8806 --bind 127.0.0.1 --directory public`. Open the site at http://127.0.0.1:8806/.
+
+## Editing
+
+- The three entry points are index.html, ca.html and es.html. The menu, festival selection, project order, staff credits, archive, gallery and partner layout live in app.js. The audio and film controls are in art.js.
+- The archive files contain one object keyed by stable record ID per language. Each record holds the title, year, source link, language and sanitized editorial HTML. Keep the keys stable for shared links such as #archive/2024 and #read/esp-immensiva-days-2026. The source-to-route inventory is in sources.tsv. Named artist entries in people.js combine available language versions. The full original artist list is also readable at #read/artists.
+- The 2019 launch precedes the seven annual editions. The older 2023 calendar URL contains a 2022 programme and is grouped with that year. The 2026 exhibition uses the seven projects credited by name in Espronceda’s programme. Earlier proposals and calls are historical records. Some records are only available in their original language.
+- This is a snapshot. Links to the original records, external films, document downloads, project portfolios and partner services still require an internet connection. Contact goes to the institute via email. No analytics, form database or newsletter service is installed.
+
+## Media
+
+Opening photographs and film excerpts come from the ESPRONCEDA archive. The master was Immensiva 2026 - ESPRONCEDA_1226mp4.mp4. The moving sequences use headset footage around 02:43, 02:51, 03:55, 04:27, 08:56 and 09:01. Project images are frames from the festival documentation. Web Audio is an original optional sound layer. The historic archive retains published artist images, posters and programme materials. All rights remain with their respective authors and organisations.
+
+The 2026 partner row uses the official Expo poster marks and the December showcase uses the Neàpolis poster. Earlier sponsors remain on the edition materials. Keep edition-specific support distinct from the partner network. DM Sans is licensed under the SIL Open Font License, included with the font.
