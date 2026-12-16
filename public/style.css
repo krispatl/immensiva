@@ -109,7 +109,9 @@ input{width:min(310px,60vw);min-width:0}input::placeholder{color:#bdbecb}
 .yearIntro img{width:35%;aspect-ratio:1.66}
 .yearIntro p{max-width:38em;color:#cbcbd6;margin-top:16px;font-size:19px}
 .yearIntro .chip{margin-top:15px}
-#about h2{margin-top:34px}#about>img{aspect-ratio:1.15}
+#about h2{margin-top:28px}
+#about p+p{font-size:clamp(17px,1.32vw,32px);line-height:1.58;margin-top:0}
+#about>img{aspect-ratio:1.35;object-position:77% center}
 #partners{background:#0d0e17}.by{justify-content:space-between;gap:25px}.by img{width:180px}
 .sponsors{display:flex;align-items:center;justify-content:space-between;gap:1.5vw;max-width:1200px;margin:5vw auto 3vw}
 .mark{width:auto;height:auto;overflow:hidden;mix-blend-mode:lighten;flex:1}
@@ -167,6 +169,8 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#080913;pa
 .intro{grid-template-columns:1fr;gap:25px}.intro h2{max-width:13em}
 h1{font-size:11.2vw}.scene img{object-position:58% center}.scene:after{background:linear-gradient(180deg,#01010a9c,transparent 30%,#02021331 68%,#00000ae8),linear-gradient(90deg,#01010ab0,transparent 95%)}
 .programmeGrid,#about{grid-template-columns:1fr;gap:40px}.feature,.feature img,#about>img{position:relative;aspect-ratio:1.63;height:auto}
+#about{gap:0}#about>div{display:contents}
+#about>img{grid-row:4;margin-bottom:26px}
 .events a{font-size:22px}.events .mono{font-size:14px}.works{gap:36px 20px}.sectionHead{margin-bottom:32px}
 footer{grid-template-columns:1fr auto}footer div:first-child{grid-column:1/-1}
 .logos{grid-template-columns:repeat(4,1fr)}

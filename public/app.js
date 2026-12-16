@@ -53,13 +53,13 @@ function switchScene(i){
 switchScene(0);
 $('.slider .prev').onclick=()=>switchScene(slide-1);$('.slider .next').onclick=()=>switchScene(slide+1);
 const works=[
- ['Modern Fossils','Niall Hill, Francisco Macià & Sergio Sánchez','fossils',5,true],
- ['Imaginary Lines','Juan Pablo Urgilés & Ángel Jumbo · Imán Transmedia','lines',1,true],
+ ['Modern Fossils','Niall Hill, Francisco Macià & Sergio Sánchez','fossils',5],
+ ['Imaginary Lines','Juan Pablo Urgilés & Ángel Jumbo · Imán Transmedia','lines',1],
  ['Feu Bleu','Raphaëlle Brissette & Victoria Emanuelle','bleu',2],
  ['Ancient Future Underwater','Yuma Ito & Aimi Sekiguchi','under',4],
- ['Relats de la Terra','Alayna Hughes & Lien Tran (LIÊNA)','terra',0],
- ['Lord Lyrical','Kendrick Jeru Davis (Jeru the Damaja)','lyrical',3,true],
- ['O','Ferran Gordillo','gordillo',6,true]
+ ['Relats de la Terra','Alayna Hughes & Lien Tran (LIÊNA) · Team Rat Penat','terra',0],
+ ['Lord Lyrical','Kendrick Jeru Davis (Jeru the Damaja)','lyrical',3],
+ ['O','Ferran Gordillo','gordillo',6]
 ];
 const photos=['fest6','blue','red','gestures','violet','fest15','fest25','op5','op3','op1','op7','op2','op9','op8','fest4','fest12','fest20','fest9','st2','fest23'];
 const exhibition=t('Exhibition','Exposició','Exposición'),residency=t('Residency','Residència','Residencia');
@@ -76,13 +76,28 @@ $('#programme').innerHTML=`<div class="intro">${tag(t('7th edition','7a edició'
 <div class="programmeGrid"><a href="#gallery/1" class="feature"><img loading="lazy" src="media/red.webp" alt="IMMENSIVA Festival 2026"><video data-film="stage" muted playsinline loop preload="none" poster="media/red.webp" aria-hidden="true"></video><span>${ico('gallery')} ${gallery}</span></a>
 <div class="events"><h2>${programme} 2026</h2>${events.map(([date,key,name,place])=>`<a href="#read/${key}"><span class="mono">${date}</span><span>${name}<small>${place}</small></span>${arr}</a>`).join('')}</div></div>
 <div class="chips">${chip(t('All 2026','Tot el 2026','Todo 2026'),'archive/2026')}${chip(t('Education','Formació','Formación'),'read/educational-program-immensiva-2026')}${chip(t('Project proposal','Proposta de projecte','Propuesta de proyecto'),'read/immensiva-2026-project-proposal')}${chip(t('Past open call','Convocatòria tancada','Convocatoria cerrada'),'read/immensiva-residency-open-call-2026')}</div>`;
-$('#projects').innerHTML=`<div class="sectionHead"><h2>${projects} <em>2026</em></h2>${chip(artists,'artists')}</div><div class="works">${works.map(([name,who,img,,motion],i)=>`<a href="#work/${i+1}"><div><img src="media/${img}.webp" loading="lazy" alt="">${motion?`<video data-film="${img}" muted playsinline loop preload="none" aria-hidden="true"></video>`:''}</div><h3>${name} ${arr}</h3><p>${who}</p></a>`).join('')}</div>${chip(t('Earlier projects','Projectes anteriors','Proyectos anteriores'),'read/artprojects')}`;
+$('#projects').innerHTML=`<div class="sectionHead"><h2>${projects} <em>2026</em></h2>${chip(artists,'artists')}</div><div class="works">${works.map(([name,who,img],i)=>`<a href="#work/${i+1}"><div><img src="media/${img}.webp" loading="lazy" alt=""><video data-film="${img}" muted playsinline loop preload="none" aria-hidden="true"></video></div><h3>${name} ${arr}</h3><p>${who}</p></a>`).join('')}</div>${chip(t('Earlier projects','Projectes anteriors','Proyectos anteriores'),'read/artprojects')}`;
 const topics=[['artists',artists],['read/artprojects',projects],['read/activites',t('Activities','Activitats','Actividades')],['read/projects-innovation',t('Innovation','Innovació','Innovación')],['read/eu-projects',t('EU projects','Projectes europeus','Proyectos europeos')],['read/nubia','NUBIA'],['read/b2b-projects-commissioned-work',t('Commissions','Encàrrecs','Encargos')]];
 const all=t('All','Tot','Todo');
 $('#archive').innerHTML=`<div class="sectionHead"><h2>${archive}</h2><label>${ico('search')}<input type="search" aria-label="${archive}" placeholder="${t('Search names, works, events','Cerca noms, obres, actes','Buscar nombres, obras, eventos')}"></label></div>
 <div class="years">${['','2026','2025','2024','2023','2022','2021','2020'].map(y=>`<button data-year="${y}">${y||all}</button>`).join('')}</div>
 <div id="results"></div><button id="more" class="chip"></button><div class="chips">${topics.map(([dest,label])=>chip(label,dest)).join('')}</div>`;
-$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${t('Since 2019, IMMENSIVA has brought artists, researchers and technologists together at Espronceda in Barcelona. In the residency, they build new works in extended reality, sound and AI. At the festival, the public steps inside them.','Des del 2019, IMMENSIVA reuneix artistes, investigadors i tecnòlegs a Espronceda, a Barcelona. Durant la residència creen obres amb realitat estesa, so i IA. Al festival, el públic hi entra.','Desde 2019, IMMENSIVA reúne a artistas, investigadores y tecnólogos en Espronceda, en Barcelona. Durante la residencia crean obras con realidad extendida, sonido e IA. En el festival, el público entra en ellas.')}</p><div class="chips">${chip(t('Team, advisors & partners','Equip, assessors i socis','Equipo, asesores y socios'),'read/about-immensiva')}${chip('Espronceda','read/esp-immensiva')}</div></div><img loading="lazy" src="media/op7.webp" alt="IMMENSIVA 2026">`;
+const mission=t(
+ 'IMMENSIVA is ESPRONCEDA’s international platform for immersive art, emerging technologies and digital culture.',
+ 'IMMENSIVA és la plataforma internacional d’ESPRONCEDA dedicada a l’art immersiu, les tecnologies emergents i la cultura digital.',
+ 'IMMENSIVA es la plataforma internacional de ESPRONCEDA dedicada al arte inmersivo, las tecnologías emergentes y la cultura digital.'
+);
+const practice=t(
+ 'Since 2019, our residencies in Barcelona have brought artists, researchers and technologists together to experiment and create collectively. At the festival, the public becomes part of the work. In a shared XR installation, a gesture on one side of the gallery can change what someone sees on the other.',
+ 'Des del 2019, les nostres residències a Barcelona reuneixen artistes, investigadors i tecnòlegs per experimentar i crear col·lectivament. Al festival, el públic forma part de l’obra. En una instal·lació de realitat estesa (XR) compartida, un gest a un extrem de la sala pot canviar el que veu algú a l’altre extrem.',
+ 'Desde 2019, nuestras residencias en Barcelona reúnen a artistas, investigadores y tecnólogos para experimentar y crear colectivamente. En el festival, el público forma parte de la obra. En una instalación de realidad extendida (XR) compartida, un gesto en un extremo de la sala puede cambiar lo que ve alguien en el otro.'
+);
+const installationAlt=t(
+ 'Participants wearing headsets reach towards a violet installation at IMMENSIVA.',
+ 'Participants amb ulleres de realitat virtual estenen les mans davant d’una instal·lació de llum violeta a IMMENSIVA.',
+ 'Participantes con visores de realidad virtual extienden las manos ante una instalación de luz violeta en IMMENSIVA.'
+);
+$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${mission}</p><p>${practice}</p><div class="chips">${chip(t('Team, advisors & partners','Equip, assessors i socis','Equipo, asesores y socios'),'read/about-immensiva')}${chip('Espronceda','read/esp-immensiva')}</div></div><img loading="lazy" src="media/installation.webp" alt="${installationAlt}">`;
 $('#contact').innerHTML=`<div>${tag(contact)}<a class="email" href="mailto:info@espronceda.net">info@espronceda.net ${arr}</a></div>
 <div><a href="https://www.espronceda.net/" target="_blank" rel="noopener">ESPRONCEDA ${arr}</a><p>Carrer d’Espronceda 326, Nau 5<br>08027 Barcelona</p>${read('origin',t('Contact details','Dades de contacte','Datos de contacto'))}</div>
 <div><a href="https://www.instagram.com/esproncedabcn/">Instagram ${arr}</a><a href="https://www.facebook.com/esproncedabcn">Facebook ${arr}</a><a href="#home">${t('Back to top','Inici','Inicio')} ${ico('up')}</a></div><div class="legal">© IMMENSIVA &nbsp; 2026 ${['privacy-policy','cookies-policy','terms-and-conditions'].map((k,i)=>read(k,[t('Privacy','Privacitat','Privacidad'),t('Cookies','Galetes','Cookies'),t('Terms','Condicions','Condiciones')][i])).join('')}</div>`;
