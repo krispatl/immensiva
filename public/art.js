@@ -23,6 +23,10 @@
    const show=inView.has(v)&&!document.hidden&&!dialog.open&&(v.id!=='film'||slide===0);
    if(stop||!show){v.pause();v.classList.remove('playing');continue}
    if(!v.getAttribute('src'))v.src='media/'+v.dataset.film+'.mp4';
+   if(document.documentElement.classList.contains('opening')){
+     v.preload='auto';
+     continue;
+   }
    v.muted=true;
    v.play().catch(e=>{if(e.name==='NotAllowedError'){stop=true;update()}});
   }
@@ -39,8 +43,39 @@
  new MutationObserver(update).observe(hero,{attributes:true,attributeFilter:['data-slide']});
  new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
  reduced.addEventListener('change',()=>{stop=reduced.matches;update()});
+ window.addEventListener('immensiva-ready',update,{once:true});
  motion.onclick=()=>{stop=!stop;update()};
  update();
+ // Only animate content as it enters from below. A restored scroll position or
+ // direct navigation should leave the reader's current section in place.
+ function finishEntrance(el){
+   el.classList.remove('arriving');
+   el.style.removeProperty('--lag');
+ }
+ const entrances=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting,boundingClientRect:r} of entries){
+     if(!isIntersecting)continue;
+     entrances.unobserve(target);
+     if(stop||reduced.matches||!r.width||r.top<innerHeight*.32||target.matches(':focus-within'))continue;
+     if(target.matches('.works a')){
+       const col=Math.round((r.left-target.parentElement.getBoundingClientRect().left)/r.width);
+       target.style.setProperty('--lag',col*65+'ms');
+     }
+     target.classList.add('arriving');
+   }
+ },{rootMargin:'0px 0px 18px'});
+ document.addEventListener('DOMContentLoaded',()=>{
+   if(stop)return;
+   $$('#about h2,#about p,#about img,.intro>*,.events a,.feature,.sectionHead,.works a,.edition,#credits .credits,.sponsors,footer>div')
+     .forEach(el=>entrances.observe(el));
+ });
+ document.addEventListener('animationend',e=>{
+   if(e.target.classList.contains('arriving'))finishEntrance(e.target);
+ });
+ document.addEventListener('focusin',e=>{
+   const el=e.target.closest('.arriving');
+   if(el)finishEntrance(el);
+ });
  expand.onclick=()=>{
   const mode=document.body.classList.toggle('expanded');
   document.body.querySelector('main').inert=false;

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03040b">
+<title>IMMENSIVA 2026 — Collective Cartographies</title>
+<meta name="description" content="Explore IMMENSIVA 2026 in Barcelona. Meet the artists, discover their immersive works and browse the festival archive from 2020 onwards.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://immensiva-phi.vercel.app/media/poster.webp">
+<link rel="preload" href="media/poster.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="people.js"></script>
+<script defer src="residents.js"></script>
+<script defer src="app.js"></script>
+<script defer src="art.js"></script>
+<script defer src="archive-en.js"></script>
+</head>
+<body>
+<script src="intro.js"></script>
+<a class="skip" href="#programme">Programme</a>
+<header><a href="#home" aria-label="IMMENSIVA" class="brand"><img src="media/immensiva.png" alt="IMMENSIVA"></a>
+<nav id="nav"></nav><div class="tools"></div></header>
+<main>
+<section id="home">
+<div class="scene"><img class="still" fetchpriority="high" src="media/poster.webp" alt=""><img class="backdrop" alt=""><video id="film" muted playsinline loop preload="none" aria-hidden="true" poster="media/poster.webp" data-film="festival"></video></div>
+<div class="copy" aria-live="polite">
+<div class="eyebrow"><i></i> IMMENSIVA FESTIVAL 2026</div>
+<h1>Collective<br>Cartographies</h1>
+<p>International festival of immersive art and technology</p>
+<div class="actions"><a class="button" href="#programme">Explore 2026 ↓</a></div>
+</div>
+<div class="controls"></div>
+</section>
+<section id="about" class="block"></section>
+<section id="programme" class="block"></section>
+<section id="projects" class="block"></section>
+<section id="archive" class="block"></section>
+<section id="credits" class="block"></section>
+</main>
+<footer id="contact"></footer>
+<dialog aria-labelledby="modalHeading"><div id="modal"></div></dialog>
+</body></html>

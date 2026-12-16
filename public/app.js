@@ -15,12 +15,12 @@ const num=i=>String(i).padStart(2,'0'),arr=ico('go');
 const circ=(k,title,role)=>`<button class="round ${role}" aria-label="${title}" title="${title}">${ico(k)}</button>`;
 const programme=t('Programme','Programa','Programa'),projects=t('Projects','Projectes','Proyectos'),artists=t('Artists','Artistes','Artistas'),archive=t('Archive','Arxiu','Archivo'),about=t('About','Qui som','Nosotros'),contact=t('Contact','Contacte','Contacto');
 const prev=t('Previous','Anterior','Anterior'),next=t('Next','Següent','Siguiente'),closeText=t('Close','Tanca','Cerrar'),gallery=t('Photo gallery','Galeria de fotos','Galería de fotos');
-const expo='esp-immensiva-expo-2026',festival='esp-immensiva-festival-2026-collective-cartographies',nea='esp-immensiva-x-neapolis',res='esp-immensiva-residency-2026-collective-cartographies',days='esp-immensiva-days-2026';
+const expo='esp-immensiva-expo-2026',festival='esp-immensiva-festival-2026-collective-cartographies',res='esp-immensiva-residency-2026-collective-cartographies',days='esp-immensiva-days-2026';
 const read=(key,label)=>`<a href="#read/${key}">${label} ${arr}</a>`;
 const anchors=[['programme',programme],['projects',projects],['artists',artists],['archive',archive],['about',about]];
 $('#nav').innerHTML=anchors.map(([dest,label])=>`<a href="#${dest}">${label}</a>`).join('');
 $('.skip').textContent=programme;
-$('.tools').innerHTML=`<div class="language"><button aria-expanded="false" aria-label="${t('Language','Idioma','Idioma')}" id="lang">${ico('globe')} ${lang.toUpperCase()} ${ico('chev')}</button><div hidden>${['en','ca','es'].map((l,i)=>`<a lang="${l}" href="${l==='en'?'index':l}.html">${['English','Català','Español'][i]}</a>`).join('')}</div></div><a class="reach" href="#contact">${contact} ${arr}</a><button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu">${ico('menu')}</button>`;
+$('.tools').innerHTML=`<div class="language"><button aria-expanded="false" aria-label="${t('Language','Idioma','Idioma')}" id="lang">${ico('globe')} ${lang.toUpperCase()} ${ico('chev')}</button><div hidden>${['ca','en','es'].map((l,i)=>`<a lang="${l}" href="${l==='ca'?'index':l}.html">${['Català','English','Español'][i]}</a>`).join('')}</div></div><a class="reach" href="#contact">${contact} ${arr}</a><button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu">${ico('menu')}</button>`;
 const menu=open=>{document.body.classList.toggle('menu',open);$('#burger').setAttribute('aria-expanded',open);$('#burger').innerHTML=ico(open?'close':'menu')};
 $('#burger').onclick=()=>menu(!document.body.classList.contains('menu'));
 $('#lang').onclick=()=>{let panel=$('.language div');panel.hidden=!panel.hidden;$('#lang').setAttribute('aria-expanded',!panel.hidden);$$('.language a').forEach(a=>a.hash=location.hash)};
@@ -31,23 +31,20 @@ const slides=[
  ['IMMENSIVA FESTIVAL 2026',t('Collective<br>Cartographies','Cartografies<br>col·lectives','Cartografías<br>colectivas'),
  t('International festival of immersive art and technology','Festival internacional d’art immersiu i tecnologia','Festival internacional de arte inmersivo y tecnología'),
  t('Explore 2026','Explora el 2026','Explora 2026'),'programme',''],
- [t('Exhibition','Exposició','Exposición')+' · 18.12.2026','IMMENSIVA<br>× Neàpolis','Vilanova i la Geltrú &nbsp; / &nbsp; 12:00 – 17:00',
- t('Visit the exhibition','Visita l’exposició','Visita la exposición'),'read/'+nea,'fest4'],
  [t('Artists in residence','Artistes en residència','Artistas en residencia')+' 2026',t('Immersive<br>works','Obres<br>immersives','Obras<br>inmersivas'),t('From Valencian folklore to the future ruins of Barcelona','Del folklore valencià a les futures ruïnes de Barcelona','Del folclore valenciano a las futuras ruinas de Barcelona'),t('Discover projects','Descobreix els projectes','Descubre los proyectos'),'projects','violet']
 ];
 let slide=0;
 const soundOff=t('Sound off','So desactivat','Sonido desactivado'),soundOn=t('Sound on','So activat','Sonido activado');
 const full=t('Immersive view','Vista immersiva','Vista inmersiva');
-$('.controls').innerHTML=`<div class="slider">${circ('left',prev,'prev')}${circ('right',next,'next')}<span class="current">01</span><div class="track"><i></i></div><span>03</span></div>
+$('.controls').innerHTML=`<div class="slider">${circ('left',prev,'prev')}${circ('right',next,'next')}<span class="current">01</span><div class="track"><i style="width:${100/slides.length}%"></i></div><span>${num(slides.length)}</span></div>
 <div class="experience"><button id="motion"></button><button id="sound" aria-label="${soundOff}" aria-pressed="false"><span class="wave">${[4,10,16,8,19,12,6,13,5].map(x=>`<i style="height:${x}px"></i>`).join('')}</span><span>${soundOff}</span></button><button id="expand" title="${full}" aria-label="${full}">${ico('expand')}</button></div>`;
 function switchScene(i){
- slide=(i+3)%3;
+ slide=(i+slides.length)%slides.length;
  const [tag,name,sub,cta,link,img]=slides[slide];
  $('#home').dataset.slide=slide;
  if(img)$('.backdrop').src='media/'+img+'.webp';
  $('.copy').innerHTML=`<div class="eyebrow"><i></i>${tag}${slide===0?' &nbsp; / &nbsp; Barcelona':''}</div><h1>${name}</h1><p>${sub}</p>
- <div class="actions"><a class="button" href="#${link}">${cta} ${ico(link.startsWith('read')?'go':'down')}</a>
- <a href="#film" class="galleryButton">${ico('play')} ${t('Watch highlights','Veure el vídeo','Ver el vídeo')}</a></div>`;
+ <div class="actions"><a class="button" href="#${link}">${cta} ${ico('down')}</a></div>`;
  $('.current').textContent=num(slide+1);$('.track i').style.transform='translateX('+(slide*100)+'%)';
 }
 switchScene(0);
@@ -66,7 +63,6 @@ const clockTime=sec=>Math.floor(sec/60)+':'+num(sec%60);
 const photos=['fest6','blue','red','gestures','violet','fest15','fest25','op5','op3','op1','op7','op2','op9','op8','fest4','fest12','fest20','fest9','st2','fest23'];
 const exhibition=t('Exhibition','Exposició','Exposición'),residency=t('Residency','Residència','Residencia');
 const events=[
- ['18.12',nea,'IMMENSIVA × Neàpolis','Vilanova i la Geltrú'],
  ['10–13.11',days,'IMMENSIVA Days',t('Talks & encounters','Xerrades i trobades','Charlas y encuentros')],
  ['04–09.11',expo,'IMMENSIVA Expo',exhibition],
  ['Feb – Nov',res,'IMMENSIVA '+residency,t('Research & production','Recerca i producció','Investigación y producción')],
@@ -99,7 +95,8 @@ const installationAlt=t(
  'Participants amb ulleres de realitat virtual estenen les mans davant d’una instal·lació de llum violeta a IMMENSIVA.',
  'Participantes con visores de realidad virtual extienden las manos ante una instalación de luz violeta en IMMENSIVA.'
 );
-$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${mission}</p><p>${practice}</p><div class="chips">${chip(t('Team, advisors & partners','Equip, assessors i socis','Equipo, asesores y socios'),'read/about-immensiva')}${chip('Espronceda','read/esp-immensiva')}</div></div><img loading="lazy" src="media/installation.webp" alt="${installationAlt}">`;
+const teamLabel=t('2026 team','Equip 2026','Equipo 2026');
+$('#about').innerHTML=`<div>${tag(about)}<h2>IMMENSIVA</h2><p>${mission}</p><p>${practice}</p><div class="chips">${chip(teamLabel,'team')}${chip('Espronceda','read/esp-immensiva')}</div></div><img loading="lazy" src="media/installation.webp" alt="${installationAlt}">`;
 $('#contact').innerHTML=`<div>${tag(contact)}<a class="email" href="mailto:info@espronceda.net">info@espronceda.net ${arr}</a></div>
 <div><a href="https://www.espronceda.net/" target="_blank" rel="noopener">ESPRONCEDA ${arr}</a><p>Carrer d’Espronceda 326, Nau 5<br>08027 Barcelona</p>${read('origin',t('Contact details','Dades de contacte','Datos de contacto'))}</div>
 <div><a href="https://www.instagram.com/esproncedabcn/">Instagram ${arr}</a><a href="https://www.facebook.com/esproncedabcn">Facebook ${arr}</a><a href="#home">${t('Back to top','Inici','Inicio')} ${ico('up')}</a></div><div class="legal">© IMMENSIVA &nbsp; 2026 ${['privacy-policy','cookies-policy','terms-and-conditions'].map((k,i)=>read(k,[t('Privacy','Privacitat','Privacidad'),t('Cookies','Galetes','Cookies'),t('Terms','Condicions','Condiciones')][i])).join('')}</div>`;
@@ -116,18 +113,19 @@ const staff=[
  [t('Finance & logistics','Finances i logística','Finanzas y logística'),'Maria Mantzakou'],
  [t('Communications','Comunicació','Comunicación'),'Malena Vinay Cano'],
  [t('Research','Recerca','Investigación'),'Daniel González-Franco'],
- [t('Programme support','Suport al programa','Apoyo al programa'),'Alex Westfall'],
+ [t('Programme support','Suport al programa','Apoyo al programa'),'Alex Westphal','Tatiana Fife'],
  [t('Direction, Espronceda','Direcció, Espronceda','Dirección, Espronceda'),'Henrik Sprengel'],
  [t('Film & photographs','Vídeo i fotografies','Vídeo y fotografías'),'Arxiu ESPRONCEDA']
 ];
-$('#credits').insertAdjacentHTML('beforeend',`<details class="credits" open><summary>${t('2026 credits','Crèdits 2026','Créditos 2026')}</summary><dl>${staff.map(([role,name])=>`<div><dt>${role}</dt><dd>${name}</dd></div>`).join('')}</dl></details>`);
+const staffList=`<dl>${staff.map(([role,...names])=>`<div><dt>${role}</dt>${names.map(name=>`<dd>${name}</dd>`).join('')}</div>`).join('')}</dl>`;
+const partnersLabel=t('Sponsors & partners','Patrocinadors i col·laboradors','Patrocinadores y colaboradores');
+$('#credits').insertAdjacentHTML('beforeend',`<details class="credits" open><summary>${t('2026 credits','Crèdits 2026','Créditos 2026')}</summary>${staffList}</details>`);
 $('#credits').insertAdjacentHTML('afterend',`<section class="block" id="partners">
-<div class="by"><a href="https://www.espronceda.net/"><img src="media/espronceda.png" alt="Espronceda Institute of Art & Culture"></a>${tag('IMMENSIVA 2026 &nbsp; / &nbsp; '+t('Sponsors & partners','Patrocinadors i col·laboradors','Patrocinadores y colaboradores'))}</div>
+<div class="by"><a href="https://www.espronceda.net/"><img src="media/espronceda.png" alt="Espronceda Institute of Art & Culture"></a>${tag('IMMENSIVA 2026 &nbsp; / &nbsp; '+partnersLabel)}</div>
 <a class="sponsors" href="#read/${expo}">${row('7 965 112 55','STYLY')}${row('122 965 118 55','spark')}${row('244 965 100 55','PICO')}${row('349 965 48 55','XR4Europe')}${row('405 965 146 55','Barcelona')}${row('556 965 253 55','Generalitat de Catalunya · Departament de Cultura')}</a>
-<div class="additional"><a href="#read/${nea}">18.12.26 ${mark('b6e8e21d40','176 365 445 70',768,960,'Neàpolis')}</a></div>
 <details><summary>${t('Partner network across editions','Xarxa de col·laboradors de totes les edicions','Red de colaboradores de todas las ediciones')}</summary><div class="logos">${partnerList.map(s=>`<img loading="lazy" src="collection/${s.slice(0,10)}.webp" alt="${s.slice(11)}" title="${s.slice(11)}">`).join('')}</div></details></section>`);
 const yearPosters={2026:'f88bb364fe',2025:'5d34a5d3b2',2024:'490fa90f2e',2023:'fc0f904579',2022:'dea64d5d9d',2021:'a22bacd587',2020:'46eef4e087'};
-const titles={'2026':'Collective Cartographies','2025':'XR Social Blocks','2024':'Gaia’s Immensity','2023':'Be Irreverent','2022':'A Social and Visionary Metaverse','2021':'IMMENSIVA International Residency','2020':'VR/AI Residency & Quintessence Dome Lab'};
+const titles={'2026':t('Collective Cartographies','Cartografies col·lectives','Cartografías colectivas'),'2025':'XR Social Blocks','2024':'Gaia’s Immensity','2023':'Be Irreverent','2022':'A Social and Visionary Metaverse','2021':'IMMENSIVA International Residency','2020':'VR/AI Residency & Quintessence Dome Lab'};
 const covers=['46eef4e087','737a284462','bb0ebf5422','fc0f904579','e32a3dc777','37e98a2825'];
 const cover=y=>y==='2026'?'media/fest12.webp':'collection/'+covers[Number(y)-2020]+'.webp';
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -256,6 +254,7 @@ function route(){
    openModal(esc(name),`<article>${bio}</article>${chip(artists,'artists')}`,'reader',artists);
    $('article h3')?.remove();return;
  }
+ if(type==='team')return openModal(teamLabel,`<div class="credits">${staffList}</div>${chip(partnersLabel,'partners')}`,'reader team',about);
  if(type==='artists')return directory();
  if(type==='poster'&&Object.hasOwn(yearPosters,id)){
   openModal('IMMENSIVA '+id, `<img src="collection/${yearPosters[id]}.webp" alt="IMMENSIVA ${id}">`,'lightbox',titles[id]);
