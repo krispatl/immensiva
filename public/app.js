@@ -70,6 +70,11 @@ const events=[
 ];
 const chip=(label,dest)=>`<a class="chip" href="#${dest}">${label} ${arr}</a>`;
 const tag=text=>`<div class="eyebrow"><i></i>${text}</div>`;
+const recapId='ZoLPivm-Tc4';
+const recapUrl='https://www.youtube.com/watch?v='+recapId;
+const recapLabel=t('Official recap','Vídeo resum oficial','Vídeo resumen oficial');
+const recapTitle='IMMENSIVA Festival 2026';
+const playRecap=t('Play recap','Reprodueix el vídeo','Reproducir el vídeo');
 $('#programme').innerHTML=`<div class="intro">${tag(t('7th edition','7a edició','7.ª edición')+' &nbsp;/&nbsp; Barcelona')}<div><h2>${t('What can a map remember?','Què pot recordar un mapa?','¿Qué puede recordar un mapa?')}</h2><p>${t('A voice inside a buried object. A constellation measured by hand. At Espronceda in Barcelona, the artists of IMMENSIVA 2026 invited visitors to trace a place through the memories of the people who live there.','Una veu dins d’un objecte enterrat. Una constel·lació mesurada a mà. A Espronceda, a Barcelona, els artistes d’IMMENSIVA 2026 van convidar el públic a resseguir un lloc a través dels records de les persones que hi viuen.','Una voz dentro de un objeto enterrado. Una constelación medida a mano. En Espronceda, en Barcelona, los artistas de IMMENSIVA 2026 invitaron al público a trazar un lugar a través de los recuerdos de quienes lo habitan.')}</p>${read(festival,t('Festival overview','El festival','El festival'))}</div></div>
 <div class="programmeGrid"><a href="#gallery/1" class="feature"><img loading="lazy" src="media/red.webp" alt="IMMENSIVA Festival 2026"><video data-film="stage" muted playsinline loop preload="none" poster="media/red.webp" aria-hidden="true"></video><span>${ico('gallery')} ${gallery}</span></a>
 <div class="events"><h2>${programme} 2026</h2>${events.map(([date,key,name,place])=>`<a href="#read/${key}"><span class="mono">${date}</span><span>${name}<small>${place}</small></span>${arr}</a>`).join('')}</div></div>
@@ -80,7 +85,35 @@ $('#programme').innerHTML=`<div class="intro">${tag(t('7th edition','7a edició'
  <div class="chips">${(lang==='en'?['en','ca']:['ca','en']).map(code=>
   `<a class="chip notranslate" translate="no" lang="${code}" hreflang="${code}" type="application/pdf" href="reports/IMMENSIVA-Festival-2026-${code.toUpperCase()}.pdf" target="_blank" rel="noopener" aria-label="${code==='ca'?'Memòria 2026 en català, PDF':'2026 annual report in English, PDF'}">${code==='ca'?'Català':'English'} · PDF ${arr}</a>`
  ).join('')}</div>
+</section>
+<section id="recap" aria-labelledby="recap-title">
+ <div class="recapInfo">
+  ${tag(recapLabel)}
+  <h3 id="recap-title">${recapTitle}</h3>
+  <p>${t('Collective Cartographies','Cartografies col·lectives','Cartografías colectivas')}</p>
+ </div>
+ <div class="recapScreen">
+  <button type="button" class="recapPlay" aria-label="${playRecap} · ${recapTitle} · 9:42">
+   <img loading="lazy" decoding="async" src="media/violet.webp" alt="">
+   <span>${ico('play')} ${playRecap} <small>9:42</small></span>
+  </button>
+ </div>
+ <a class="chip" href="${recapUrl}" target="_blank" rel="noopener">${t('Watch on YouTube','Veure a YouTube','Ver en YouTube')} ${arr}</a>
 </section>`;
+
+// Keep the archive still local until someone explicitly requests the film.
+const recapButton=$('.recapPlay');
+recapButton.onclick=()=>{
+ const direct=$('#recap a');
+ if(location.protocol==='file:')return direct.click();
+ const player=document.createElement('iframe');
+ player.title=recapTitle+' — '+recapLabel+' · YouTube';
+ player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.src=`https://www.youtube-nocookie.com/embed/${recapId}?playsinline=1&autoplay=1&hl=${lang}`;
+ recapButton.replaceWith(player);
+ player.focus({preventScroll:true});
+};
 $('#projects').innerHTML=`<div class="sectionHead"><h2>${projects} <em>2026</em></h2>${chip(artists,'artists')}</div><div class="works">${works.map(([name,who,img],i)=>`<a href="#work/${i+1}"><div><img src="media/${img}.webp" loading="lazy" alt=""><video data-film="${img}" muted playsinline loop preload="none" aria-hidden="true"></video><span class="runtime">${ico('play')}${clockTime(projectFilms[img][0])}</span></div><h3>${name} ${arr}</h3><p>${who}</p></a>`).join('')}</div>${chip(t('Earlier projects','Projectes anteriors','Proyectos anteriores'),'read/artprojects')}`;
 const topics=[['artists',artists],['read/artprojects',projects],['read/activites',t('Activities','Activitats','Actividades')],['read/projects-innovation',t('Innovation','Innovació','Innovación')],['read/eu-projects',t('EU projects','Projectes europeus','Proyectos europeos')],['read/nubia','NUBIA'],['read/b2b-projects-commissioned-work',t('Commissions','Encàrrecs','Encargos')]];
 const all=t('All','Tot','Todo');
@@ -166,6 +199,7 @@ function stopScreening(){
 }
 dialog.addEventListener('close',()=>{if(!dialog.open){stopScreening();modal.replaceChildren()}});
 function openModal(title,content,cls='',subtitle=''){
+ $('#recap iframe')?.replaceWith(recapButton);
  stopScreening();
  if(!dialog.open){backHash=activeHash;focusBefore=document.activeElement}
  dialog.className=cls;
